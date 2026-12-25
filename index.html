@@ -31,7 +31,7 @@ header{display:flex;align-items:center;height:68px}.m{display:flex;align-items:c
 </style>
 <header class="l"><a class="m" href="#inicio"><span class="b" aria-hidden="true">B<i>.</i></span>Bragamonte Estúdios</a></header>
 <main id="site">
-<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em 18 praias, sozinho ou online com os amigos.</p><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Download em breve</span></a><div class="vagas" role="status"><p id="conta">Teste beta com 50 vagas</p><div class="barra" id="barra" hidden><i></i></div><small id="resto">Cada conta nova ocupa uma vaga.</small></div><small>Para Android, cerca de 145 MB</small></div></section>
+<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em 18 praias, sozinho ou online com os amigos.</p><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Download em breve</span></a><div class="vagas" role="status"><p id="conta">Teste beta com 50 vagas</p><div class="barra" id="barra" hidden><i></i></div><small id="resto">Cada conta nova ocupa uma vaga.</small></div><small id="peso">Para Android, cerca de 145 MB</small></div></section>
 
 <style>
 .fotos{padding-block:52px 12px}.fotos>div{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.fotos figure{margin:0}.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.fotos figure:last-child img{object-position:0 50%}.fotos figcaption{margin-top:8px;font-size:15px;color:var(--calmo)}
@@ -76,12 +76,17 @@ footer{border-top:1px solid var(--linha);padding-block:26px;display:flex;flex-wr
 
 <footer class="l"><span>© 2026 Bragamonte Estúdios</span><nav aria-label="Rodapé"><a href="#sugestoes">Sugestões</a><a href="#privacidade">Privacidade</a><a href="#compras">Compras e devolução</a><a href="https://bragamonte-estudios-br.confidentluck17.chatgpt.site/atendimento">Atendimento</a></nav></footer>
 <script>{
-// Cole aqui o endereço do aplicativo no dia do lançamento: o botão acende sozinho.
-const APLICATIVO='';
+// O botão acende sozinho quando existe um lançamento (release) com o arquivo .apk neste repositório.
+const REPOSITORIO='Bragamonte/surfcoast';
 // Servidor do jogo. Esta chave é a pública: só deixa ler a contagem.
 const SERVIDOR='https://uudepnfdozkedtxjhwrr.supabase.co',CHAVE='sb_publishable_jGXT6bM_ux5zKPe4jwwGNQ_hgtc-5ZP';
 const $=i=>document.getElementById(i),docs=['privacidade','compras'];
-if(APLICATIVO){$('baixar').href=APLICATIVO;$('baixar').lastElementChild.textContent='Baixar para Android'}
+const acende=(u,mb)=>{$('baixar').href=u;$('baixar').lastElementChild.textContent='Baixar para Android';if(mb)$('peso').textContent='Para Android, cerca de '+mb+' MB'};
+(async()=>{try{
+ const r=await fetch('https://api.github.com/repos/'+REPOSITORIO+'/releases?per_page=5');
+ if(r.status===403||r.status===429)return acende('https://github.com/'+REPOSITORIO+'/releases/latest');
+ for(const l of await r.json()){const a=!l.draft&&l.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));if(a)return acende(a.browser_download_url,Math.round(a.size/1e6))}
+}catch{}})();
 const ver=()=>{const h=location.hash.slice(1),d=docs.includes(h);$('site').hidden=d;docs.forEach(i=>$(i).hidden=i!==h);
  if(d||h==='inicio')scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()};
 const contar=async()=>{try{
