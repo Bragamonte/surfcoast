@@ -86,7 +86,29 @@ const acende=(u,mb)=>{$('baixar').href=u;$('baixar').lastElementChild.textConten
  const r=await fetch('https://api.github.com/repos/'+REPOSITORIO+'/releases?per_page=5');
  if(r.status===403||r.status===429)return acende('https://github.com/'+REPOSITORIO+'/releases/latest');
  for(const l of await r.json()){const a=!l.draft&&l.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));if(a)return acende(a.browser_download_url,Math.round(a.size/1e6))}
-}catch{}})();
+}catch{}
+ guardado()})();
+// O APK passa do limite de tamanho do site, então fica aqui em partes. A página baixa, confere cada uma e entrega o arquivo inteiro.
+const PARTES=[["jogo/37/parte-0.bin",48000000,"b2ab91739daba4357748ce2d227c47cdf17b8f0044b8e1264786920bd87bfe7f"],["jogo/37/parte-1.bin",48000000,"9b0151e16ba7b7bc7006783bd1f649aff6c99bd614907962be004e6d94a4322a"],["jogo/37/parte-2.bin",47904751,"069eee1f25b3071c784310e1533b23a5020003165886240438d66fa458762a41"]];
+const guardado=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PARTES.reduce((n,x)=>n+x[1],0),mb=Math.round(total/1e6);
+ // Dentro do Instagram, do Facebook e parecidos não dá para salvar arquivo: manda para o Chrome.
+ if(/; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance/i.test(navigator.userAgent)){b.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';t.textContent='Abrir no Chrome';p.textContent='Este aplicativo não baixa arquivos. No Chrome funciona.';return}
+ b.href='#inicio';t.textContent='Baixar para Android';p.textContent='Para Android, cerca de '+mb+' MB';
+ let pronto='',andando=false;
+ const salvar=()=>{const a=document.createElement('a');a.href=pronto;a.download='SurfCoast.apk';document.body.append(a);a.click();a.remove()};
+ const pega=async([url,tam,soma],antes)=>{for(let vez=0;;vez++)try{
+   const r=await fetch(url);if(!r.ok)throw 0;const l=r.body.getReader(),d=new Uint8Array(tam);let n=0;
+   for(let x;!(x=await l.read()).done;){d.set(x.value,n);n+=x.value.length;t.textContent='Baixando '+Math.floor((antes+n)/total*100)+'%'}
+   const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',d))].map(x=>x.toString(16).padStart(2,'0')).join('');
+   if(n!==tam||h!==soma)throw 0;return new Blob([d])}
+  catch(e){if(vez>2)throw e;await new Promise(k=>setTimeout(k,1500))}};
+ b.addEventListener('click',async e=>{if(b.href.startsWith('intent'))return;e.preventDefault();if(andando)return;if(pronto)return salvar();
+  andando=true;p.textContent='Deixe esta tela aberta até terminar.';
+  try{const f=[];let n=0;for(const x of PARTES){f.push(await pega(x,n));n+=x[1]}
+   pronto=URL.createObjectURL(new Blob(f,{type:'application/vnd.android.package-archive'}));salvar();
+   t.textContent='Salvar de novo';p.textContent='Pronto! Abra o arquivo SurfCoast.apk nos seus downloads.'}
+  catch{t.textContent='Tentar de novo';p.textContent='A internet caiu no meio. Toque para tentar outra vez.'}
+  andando=false})};
 const ver=()=>{const h=location.hash.slice(1),d=docs.includes(h);$('site').hidden=d;docs.forEach(i=>$(i).hidden=i!==h);
  if(d||h==='inicio')scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()};
 const contar=async()=>{try{
