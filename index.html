@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Bragamonte Estúdios</title>
-<meta name="claude:search" content="Página de download dos jogos do estúdio brasileiro Bragamonte. Abre direto no Surf Coast, simulador de surf 3D para Android, com botão de download, fotos da gameplay, praias e passo a passo de instalação. Visual minimalista, fundo escuro com verde-limão.">
+<meta name="claude:search" content="Página de download dos jogos do estúdio brasileiro Bragamonte. Abre direto no Surf Coast, simulador de surf 3D para Android, com botão de download, número de downloads, avaliações de quem joga, fotos da gameplay, praias e passo a passo de instalação. Visual minimalista, fundo escuro com verde-limão.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Baixe o Surf Coast, simulador de surf 3D para Android da Bragamonte Estúdios.">
 <style>
@@ -12,6 +12,7 @@ body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.6 "Hank
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.05}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px;letter-spacing:-.02em;line-height:1.3}p{margin:0;max-width:62ch}
 img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
 .l{padding-inline:max(5vw,20px)}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 
@@ -25,17 +26,48 @@ header{display:flex;align-items:center;height:68px}.m{display:flex;align-items:c
 #baixar{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,340px);min-height:64px;margin-top:6px;border-radius:14px;background:var(--lima);color:var(--fundo);font-size:21px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 #baixar:not([href]){background:none;box-shadow:inset 0 0 0 2px var(--lima);color:var(--lima)}#baixar svg{width:24px}
 .jogo small{font-size:15px;color:var(--calmo)}
+.numeros{display:flex;min-height:58px}.numeros[data-vazio]{visibility:hidden}.numeros>*{display:grid;align-content:center;gap:3px;color:var(--calmo);font-size:15px;line-height:1.3;text-decoration:none}
+.numeros>:not([hidden])~*{margin-left:22px;padding-left:22px;border-left:1px solid var(--linha)}.numeros b{display:flex;align-items:center;gap:7px;color:var(--texto);font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.numeros svg{width:21px;fill:var(--lima)}
 @media(max-width:760px){.jogo{grid-template-columns:minmax(0,1fr);min-height:0}.jogo>img{order:0;height:min(42vh,340px);object-position:36% 42%}.jogo>div{padding:24px 20px 44px;gap:12px}.jogo h1{font-size:clamp(52px,16vw,72px)}.jogo p{font-size:18px}#baixar{width:100%}}
 </style>
 <header class="l"><a class="m" href="#inicio"><span class="b" aria-hidden="true">B<i>.</i></span>Bragamonte Estúdios</a></header>
 <main id="site">
-<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Baixar para Android</span></a><small id="peso">Para Android, cerca de 244 MB</small></div></section>
+<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><div class="numeros" id="numeros" data-vazio><a href="#avaliacoes" id="n-nota" hidden><b><span id="n-media"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg></b><span id="n-total"></span></a><div><b id="n-downloads">0</b><span id="n-palavra">downloads</span></div></div><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Baixar para Android</span></a><small id="peso">Para Android, cerca de 244 MB</small></div></section>
 
 <style>
 .fotos{padding-block:52px 12px}.fotos>div{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.fotos figure{margin:0}.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.fotos figcaption{margin-top:8px;font-size:15px;color:var(--calmo)}
 @media(max-width:760px){.fotos>div{grid-template-columns:minmax(0,1fr);gap:22px}}
 </style>
 <section class="fotos l" id="fotos"><h2>Veja o jogo</h2><div><figure><img src="img/g1.jpg" width="1280" height="720" loading="lazy" alt="Mortal em Itaúna"><figcaption>Mortal em Itaúna</figcaption></figure><figure><img src="img/g4.jpg" width="1280" height="720" loading="lazy" alt="Quatro amigos na mesma onda, com o nome em cima de cada um"><figcaption>Salas online de até 8 pessoas, com voz e chat</figcaption></figure><figure><img src="img/g9.jpg" width="1280" height="720" loading="lazy" alt="Placar da bateria no canto da tela, com os três primeiros e o tempo"><figcaption>Toda sala é campeonato, com placar na tela</figcaption></figure><figure><img src="img/g10.jpg" width="1280" height="720" loading="lazy" alt="Tela de montar a logo do grupo, com símbolos, formatos, fundos e cores"><figcaption>Crie o seu grupo e dispute o ranking mundial</figcaption></figure><figure><img src="img/g2.jpg" width="1280" height="720" loading="lazy" alt="Dentro do tubo em primeira pessoa, com os botões do jogo na tela"><figcaption>Dentro do tubo, em primeira pessoa</figcaption></figure><figure><img src="img/g8.jpg" width="1280" height="720" loading="lazy" alt="Replay da onda filmado de cima, com a linha do tempo embaixo"><figcaption>Replay de drone depois de cada onda</figcaption></figure><figure><img src="img/g5.jpg" width="1280" height="720" loading="lazy" alt="Descendo Nazaré"><figcaption>Descendo Nazaré</figcaption></figure><figure><img src="img/g3.jpg" width="1280" height="720" loading="lazy" alt="Surfista com a roupa Tempestade em Nazaré, com rastro de raios"><figcaption>Pacote Onda Gigante, no temporal</figcaption></figure><figure><img src="img/g6.jpg" width="1280" height="720" loading="lazy" alt="Aba de conquistas do perfil, com os 36 bordados"><figcaption>36 conquistas para o seu perfil</figcaption></figure><figure><img src="img/g7.jpg" width="1280" height="720" loading="lazy" alt="Loja de skins aberta nos pacotes Onda Gigante e Cannabis"><figcaption>Pacotes na loja de skins</figcaption></figure></div></section>
+
+<style>
+.notas{padding-block:52px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 64px;align-items:start}.notas>div{display:grid;gap:22px}.notas p{color:var(--calmo)}
+.est{display:inline-block;width:5.75em;height:1em;margin-left:-.07em;background:linear-gradient(90deg,var(--lima) calc(var(--n)*20%),#3a4a4f 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z'/%3E%3C/svg%3E") 0 0/20% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z'/%3E%3C/svg%3E") 0 0/20% 100%}
+.resumo{display:flex;align-items:center;gap:30px;max-width:520px}.resumo>div{display:grid;gap:9px;font-size:15px;color:var(--calmo);line-height:1.2}.resumo strong{color:var(--texto);font-size:78px;font-weight:900;letter-spacing:-.05em;line-height:.82;margin-bottom:9px}.resumo .est{font-size:17px}
+.barras{flex:1;display:grid;gap:7px;margin:0;padding:0;list-style:none}.barras li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:1;color:var(--calmo)}.barras i{height:9px;border-radius:5px;background:var(--linha);overflow:hidden}.barras b{display:block;height:100%;border-radius:5px;background:var(--lima)}
+.bt{min-height:56px;padding:0 24px;border:0;border-radius:14px;background:var(--lima);color:var(--fundo);font:inherit;font-size:19px;font-weight:800;cursor:pointer}.bt.vazado{background:none;box-shadow:inset 0 0 0 2px var(--lima);color:var(--lima)}.bt:disabled{opacity:.6;cursor:default}
+.notas .bt{width:min(100%,340px)}.notas form{display:grid;gap:18px;max-width:520px}.notas fieldset{margin:0;padding:0;border:0}.notas legend,.notas form>label{font-weight:700}.notas legend{padding:0;margin-bottom:4px}
+.escolha{display:flex;margin-left:-7px}.escolha label{position:relative;display:grid;place-content:center;width:58px;height:56px;cursor:pointer;color:#3a4a4f;-webkit-tap-highlight-color:transparent}.escolha svg{width:42px;fill:currentColor}.escolha input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.escolha label:has(input:checked),.escolha label:has(~label input:checked){color:var(--lima)}.escolha label:has(input:focus-visible){outline:3px solid var(--texto);border-radius:10px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.notas textarea{display:block;width:100%;min-height:120px;margin-top:6px;border:1px solid #6b7f85;border-radius:10px;background:#121b1f;color:var(--texto);padding:12px 14px;font:inherit;font-weight:400;resize:vertical}.notas form small{display:block;color:var(--calmo);font-size:15px;line-height:1.5}.notas label small{margin-top:5px;font-weight:400}
+.simples{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--calmo);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.notas #n-aviso{color:var(--texto);font-weight:700}#n-aviso:empty{display:none}
+.lista{list-style:none;margin:0;padding:0}.lista li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding-block:22px;border-bottom:1px solid var(--linha)}.lista li:first-child{padding-top:4px}.lista li>div{display:grid;gap:7px}
+.letra{display:grid;place-content:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;font-weight:700;line-height:1}.lista h3{font-size:17px;overflow-wrap:anywhere}.lista .linha{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--calmo);line-height:1.2}
+.lista p{color:var(--texto);overflow-wrap:anywhere;line-height:1.5}.lista .resposta{margin-top:5px;padding:13px 15px;border-radius:10px;background:#121b1f;color:var(--calmo);font-size:16px}.lista .resposta b{display:block;color:var(--texto)}.notas .mais{margin-top:22px}
+@media(max-width:760px){.notas{grid-template-columns:minmax(0,1fr);gap:30px}.notas .bt{width:100%}.resumo{gap:24px}.escolha label{width:calc((100vw - 40px)/5);max-width:66px}}
+</style>
+<section class="notas l" id="avaliacoes"><div><h2>Avaliações</h2>
+<div class="resumo" id="resumo" hidden><div><strong id="r-media"></strong><span class="est" id="r-est" role="img"></span><span id="r-total"></span></div><ol class="barras" id="barras"></ol></div>
+<p id="n-vazio">Só avalia quem tem conta no jogo. Já surfou? Conte o que achou.</p><p id="n-aviso" role="status"></p>
+<button class="bt vazado" id="abrir" type="button">Avaliar o jogo</button>
+<form id="nota" hidden><fieldset><legend>A sua nota</legend><div class="escolha"><label><input type="radio" name="estrelas" value="1" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg><span class="oculto">1 estrela</span></label><label><input type="radio" name="estrelas" value="2" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg><span class="oculto">2 estrelas</span></label><label><input type="radio" name="estrelas" value="3" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg><span class="oculto">3 estrelas</span></label><label><input type="radio" name="estrelas" value="4" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg><span class="oculto">4 estrelas</span></label><label><input type="radio" name="estrelas" value="5" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg><span class="oculto">5 estrelas</span></label></div></fieldset>
+<label for="n-texto">O que você achou? (opcional)<textarea id="n-texto" maxlength="500"></textarea><small id="n-conta">Até 500 letras</small></label>
+<button class="bt" id="publicar">Publicar</button>
+<small>Para confirmar que você joga, você escolhe a sua conta no Google e volta para cá. Vão aparecer o seu nome no jogo, a nota e o texto. Quem já avaliou pode publicar de novo: a nova troca a antiga.</small>
+<button class="simples" id="apagar" type="button">Apagar a minha avaliação</button></form></div>
+<div><ul class="lista" id="lista"></ul><button class="bt vazado mais" id="mais" type="button" hidden>Ver mais avaliações</button></div></section>
 
 <style>
 .praias{padding-block:44px 52px}.praias ul{list-style:none;margin:18px 0 0;padding:0 max(5vw,20px) 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(5vw,20px);scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
@@ -58,11 +90,11 @@ footer{border-top:1px solid var(--linha);padding-block:26px;display:flex;flex-wr
 </main>
 <article class="doc" id="privacidade" hidden><div><a class="volta" href="#inicio">Voltar ao site</a><h2>Privacidade do Surf Coast</h2><p>O que o jogo guarda, por que guarda e como apagar. Atualizado em 30 de dezembro de 2026.</p>
 <h3>Quem cuida dos dados</h3><p>A Bragamonte Estúdios, no Brasil. Para falar com a gente, use o <a href="https://bragamonte-estudios-br.confidentluck17.chatgpt.site/atendimento">atendimento</a>.</p>
-<h3>O que o jogo guarda</h3><ul><li><b>E-mail:</b> para entrar e achar a sua conta. Os outros jogadores não veem.</li><li><b>Entrada com o Google:</b> recebemos o e-mail e o número que identifica a sua conta no Google. Não recebemos a sua senha, nem acesso a mensagens, contatos ou arquivos.</li><li><b>Perfil:</b> nome no jogo, país, bio, foto, números do seu surfe e conquistas. Os outros jogadores veem.</li><li><b>Chat:</b> o que você escreve no chat do mundo e no do grupo fica guardado por 7 dias e depois some. Se alguém denunciar, uma cópia fica com a denúncia.</li><li><b>Amigos e grupo:</b> os seus amigos, quem você bloqueou, o seu grupo e a última vez que você abriu o jogo. Os amigos e a turma do grupo veem quando você está online e em que praia está surfando.</li><li><b>Compras:</b> itens, conchas e o registro dos pagamentos.</li><li><b>Segurança:</b> salas em que você esteve, denúncias e suspensões.</li></ul>
+<h3>O que o jogo guarda</h3><ul><li><b>E-mail:</b> para entrar e achar a sua conta. Os outros jogadores não veem.</li><li><b>Entrada com o Google:</b> recebemos o e-mail e o número que identifica a sua conta no Google. Não recebemos a sua senha, nem acesso a mensagens, contatos ou arquivos.</li><li><b>Perfil:</b> nome no jogo, país, bio, foto, números do seu surfe e conquistas. Os outros jogadores veem.</li><li><b>Chat:</b> o que você escreve no chat do mundo e no do grupo fica guardado por 7 dias e depois some. Se alguém denunciar, uma cópia fica com a denúncia.</li><li><b>Amigos e grupo:</b> os seus amigos, quem você bloqueou, o seu grupo e a última vez que você abriu o jogo. Os amigos e a turma do grupo veem quando você está online e em que praia está surfando.</li><li><b>Avaliação:</b> a nota e o texto que você publica neste site. Todo mundo vê, com o seu nome no jogo, a data e quantas ondas você surfou. Você troca ou apaga quando quiser, na parte de avaliações.</li><li><b>Downloads:</b> contamos quantas vezes o jogo foi baixado. Para não contar repetido, guardamos por até 24 horas uma marca embaralhada do endereço de internet. Ela não mostra o endereço nem diz quem você é.</li><li><b>Compras:</b> itens, conchas e o registro dos pagamentos.</li><li><b>Segurança:</b> salas em que você esteve, denúncias e suspensões.</li></ul>
 <h3>Voz e salas online</h3><p>A voz passa ao vivo entre os aparelhos e não é gravada. Para se ligarem, os aparelhos da mesma sala trocam entre si o endereço de internet (IP).</p>
-<h3>Com quem os dados passam</h3><ul><li><b>Supabase:</b> guarda as contas e o banco do jogo, em São Paulo.</li><li><b>Google:</b> confirma quem é você na entrada.</li><li><b>Mercado Pago:</b> recebe o Pix e cuida dos dados do pagamento.</li></ul><p>Não vendemos os seus dados e não mostramos anúncios.</p>
+<h3>Com quem os dados passam</h3><ul><li><b>Supabase:</b> guarda as contas e o banco do jogo, em São Paulo.</li><li><b>Google:</b> confirma quem é você na entrada do jogo e quando você avalia neste site.</li><li><b>Mercado Pago:</b> recebe o Pix e cuida dos dados do pagamento.</li></ul><p>Não vendemos os seus dados e não mostramos anúncios.</p>
 <h3>Crianças e adolescentes</h3><p>Só jogam, conversam (por voz ou por escrito) e compram com autorização e acompanhamento do responsável. O responsável pode desligar as vozes na lista da sala e o chat do mundo em Ajustes.</p>
-<h3>Como apagar tudo</h3><p>No jogo, abra Ajustes e escolha excluir a conta. O perfil, as mensagens, os amigos e os outros dados somem do banco. Os registros de pagamento ficam sem o seu nome.</p>
+<h3>Como apagar tudo</h3><p>No jogo, abra Ajustes e escolha excluir a conta. O perfil, as mensagens, os amigos, a avaliação e os outros dados somem do banco. Os registros de pagamento ficam sem o seu nome.</p>
 <h3>Os seus direitos</h3><p>A Lei Geral de Proteção de Dados garante que você peça acesso, correção ou exclusão dos seus dados. Peça pelo <a href="https://bragamonte-estudios-br.confidentluck17.chatgpt.site/atendimento">atendimento</a>.</p></div></article>
 <article class="doc" id="compras" hidden><div><a class="volta" href="#inicio">Voltar ao site</a><h2>Compras e devolução</h2><p>Como funciona a loja do Surf Coast.</p>
 <h3>Conchas</h3><p>Concha é a moeda do jogo. Ela só se compra, por Pix, e serve para pegar itens da loja: roupas, pinturas, adesivos e rastros. Conchas não viram dinheiro de volta e não passam para outra conta.</p>
@@ -75,11 +107,15 @@ footer{border-top:1px solid var(--linha);padding-block:26px;display:flex;flex-wr
 <footer class="l"><span>© 2026 Bragamonte Estúdios</span><nav aria-label="Rodapé"><a href="#sugestoes">Sugestões</a><a href="#privacidade">Privacidade</a><a href="#compras">Compras e devolução</a><a href="https://bragamonte-estudios-br.confidentluck17.chatgpt.site/atendimento">Atendimento</a></nav></footer>
 <script>{
 const $=i=>document.getElementById(i),docs=['privacidade','compras'];
+// Servidor do jogo. Esta chave é a pública: só deixa ler os números e as avaliações, avisar um download e avaliar com o passe do Google.
+const SERVIDOR='https://uudepnfdozkedtxjhwrr.supabase.co',CHAVE='sb_publishable_jGXT6bM_ux5zKPe4jwwGNQ_hgtc-5ZP';
+const pede=async(f,d={})=>{const r=await fetch(SERVIDOR+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;return r.json()};
+// Dentro do Instagram, do Facebook e parecidos não dá para salvar arquivo nem entrar com o Google: manda para o Chrome.
+const DENTRO=/; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance/i.test(navigator.userAgent),noChrome=q=>'intent://'+location.host+location.pathname+q+'#Intent;scheme=https;package=com.android.chrome;end';
 // O APK passa do limite de tamanho do site, então fica aqui em partes. A página baixa, confere cada uma e entrega o arquivo inteiro.
 const PARTES=[["jogo/54/parte-0.bin",48000000,"17484d2450b0b1e56adf17ea11ed90abb26a3480a06863fcdeeae69f064a666e"],["jogo/54/parte-1.bin",48000000,"f65e97c749f25fdf86235aa76015cf8c0be5e4c6b3e0eee69bafe6616d3d631b"],["jogo/54/parte-2.bin",48000000,"162555d01d148f73682ba96d8dd00dcf5f729c73c20af4777a52931aec0531f5"],["jogo/54/parte-3.bin",48000000,"c74c71c21071deaf2861c557dc86d555a3712ca645624e6bb1d461d2082b0f86"],["jogo/54/parte-4.bin",48000000,"c40b79a5259212cb989558530fce885d1f55521872b61cff987fd43d4b49ce46"],["jogo/54/parte-5.bin",4308250,"cd0dbdd74f9a6700d51c743f257440ed6976573f2138eafd70af38dfcd83a408"]];
 const botao=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PARTES.reduce((n,x)=>n+x[1],0),mb=Math.round(total/1e6);
- // Dentro do Instagram, do Facebook e parecidos não dá para salvar arquivo: manda para o Chrome.
- if(/; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance/i.test(navigator.userAgent)){b.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';t.textContent='Abrir no Chrome';p.textContent='Este aplicativo não baixa arquivos. No Chrome funciona.';return}
+ if(DENTRO){b.href=noChrome('');t.textContent='Abrir no Chrome';p.textContent='Este aplicativo não baixa arquivos. No Chrome funciona.';return}
  b.href='#inicio';t.textContent='Baixar para Android';p.textContent='Para Android, cerca de '+mb+' MB';
  let pronto='',andando=false;
  const salvar=()=>{const a=document.createElement('a');a.href=pronto;a.download='SurfCoast.apk';document.body.append(a);a.click();a.remove()};
@@ -92,11 +128,69 @@ const botao=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PART
  b.addEventListener('click',async e=>{if(b.href.startsWith('intent'))return;e.preventDefault();if(andando)return;if(pronto)return salvar();
   andando=true;p.textContent='Deixe esta tela aberta até terminar.';
   try{const f=[];let n=0;for(const x of PARTES){f.push(await pega(x,n));n+=x[1]}
-   pronto=URL.createObjectURL(new Blob(f,{type:'application/vnd.android.package-archive'}));salvar();
+   pronto=URL.createObjectURL(new Blob(f,{type:'application/vnd.android.package-archive'}));salvar();contaDownload();
    t.textContent='Salvar de novo';p.textContent='Pronto! Abra o arquivo SurfCoast.apk nos seus downloads.'}
   catch{t.textContent='Tentar de novo';p.textContent='A internet caiu no meio. Toque para tentar outra vez.'}
   andando=false})};
 botao();
+
+// ------------------------------------------------ números e avaliações
+const num=n=>n.toLocaleString('pt-BR'),nota=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:1}),conta=(n,um,mais)=>num(n)+' '+(n===1?um:mais);
+const lembra=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}return null};
+const downloads=n=>{$('n-downloads').textContent=num(n);$('n-palavra').textContent=n===1?'download':'downloads';$('numeros').removeAttribute('data-vazio')};
+// Cada aparelho conta uma vez por versão, quando o arquivo termina de baixar.
+const contaDownload=async()=>{const v=PARTES[0][0];if(lembra('sc-baixou')===v)return;try{downloads((await pede('site_baixou')).downloads);lembra('sc-baixou',v)}catch{}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const estrelas=(e,n)=>{e.style.setProperty('--n',n);e.setAttribute('role','img');e.setAttribute('aria-label',nota(n).replace(',0','')+' de 5 estrelas');return e};
+const CORES=['#2c7a82','#a94f36','#555eb0','#86682a','#7b4170','#39754a'];
+const cartao=a=>{const li=el('li'),d=el('div'),l=el('span','letra',([...a.nome.trim()][0]||'?').toUpperCase()),x=el('div','linha');
+ l.style.setProperty('--c',CORES[[...a.nome].reduce((s,c)=>s+c.codePointAt(0),0)%CORES.length]);l.setAttribute('aria-hidden','true');
+ x.append(estrelas(el('span','est'),a.estrelas),el('span','',new Date(a.quando).toLocaleDateString('pt-BR')));if(a.ondas>0)x.append(el('span','',conta(a.ondas,'onda','ondas')));
+ d.append(el('h3','',a.nome),x,el('p','',a.texto));if(a.resposta){const r=el('p','resposta');r.append(el('b','','Bragamonte Estúdios'),a.resposta);d.append(r)}
+ li.append(l,d);return li};
+let naTela=0;
+const numeros=d=>{downloads(d.downloads);const tem=d.total>0;$('n-nota').hidden=$('resumo').hidden=!tem;$('n-vazio').hidden=tem;if(!tem)return;
+ $('n-media').textContent=$('r-media').textContent=nota(d.media);$('n-total').textContent=$('r-total').textContent=conta(d.total,'avaliação','avaliações');estrelas($('r-est'),d.media);
+ $('barras').replaceChildren(...d.notas.map((n,i)=>{const li=el('li','',''+(5-i)),t=el('i'),b=el('b');li.setAttribute('aria-label',conta(5-i,'estrela','estrelas')+': '+n);b.style.width=n/d.total*100+'%';t.append(b);li.append(t);return li}))};
+const lista=(d,junta)=>{if(!junta){$('lista').replaceChildren();naTela=0}$('lista').append(...d.lista.map(cartao));naTela+=d.lista.length;$('mais').hidden=!d.mais};
+// Duas respostas podem chegar fora de ordem: a que foi pedida antes da última não vale mais.
+let vez=0;
+const carrega=async()=>{const v=++vez;try{const d=await pede('site_loja');if(v===vez){numeros(d);lista(d)}}catch{}};
+$('mais').addEventListener('click',async()=>{$('mais').disabled=true;const v=vez;try{const d=await pede('site_loja',{p_pular:naTela});if(v===vez)lista(d,true)}catch{}$('mais').disabled=false});
+setInterval(async()=>{if(document.hidden)return;const v=vez;try{const d=await pede('site_loja');if(v===vez)numeros(d)}catch{}},60000);
+
+// Avaliar: a nota e o texto ficam guardados neste navegador, a pessoa escolhe a conta no Google e volta com um código que
+// só serve para publicar. Sem o segredo, que nunca sai daqui, o código não vale nada.
+const FRASES={'sem-conta':'Essa conta do Google ainda não entrou no jogo. Entre no Surf Coast com ela e depois avalie.',cancelou:'Você não escolheu uma conta. A sua nota continua aqui embaixo.',venceu:'A confirmação do Google venceu. Toque em Publicar de novo.',passe_venceu:'A confirmação do Google venceu. Toque em Publicar de novo.',
+ sem_estrelas:'Escolha de 1 a 5 estrelas.',chat_palavra:'O texto tem uma palavra que não pode. Troque e publique de novo.',chat_link:'Não dá para pôr link nem e-mail na avaliação.',chat_telefone:'Não ponha número de telefone: todo mundo lê.',
+ chat_ajuda:'Se você não está bem, fale com alguém agora. Ligue 188 (CVV): é de graça, 24 horas.',muitas_avaliacoes:'Você já trocou a avaliação muitas vezes hoje. Tente amanhã.',perdida:'Não achei a sua nota neste navegador. Escolha as estrelas e publique de novo.',rede:'A internet falhou. Toque em Publicar de novo.'};
+const aviso=x=>{$('n-aviso').textContent=x.startsWith('conta_suspensa')?'A sua conta está suspensa até '+x.split('|')[1]+'. Depois disso você pode avaliar.':FRASES[x]??x};
+const rascunho=x=>{if(x!==undefined)return lembra('sc-nota',x&&JSON.stringify(x));try{return JSON.parse(lembra('sc-nota'))||{}}catch{return{}}};
+const abre=()=>{const g=rascunho();$('nota').hidden=false;$('abrir').hidden=true;if(g.estrelas)$('nota').elements.estrelas.value=g.estrelas;if(g.texto)$('n-texto').value=g.texto;letras()};
+const letras=()=>{const n=$('n-texto').value.length;$('n-conta').textContent=n?n+' de 500 letras':'Até 500 letras'};
+const espera=x=>{$('publicar').disabled=$('apagar').disabled=!!x;$('publicar').textContent=x||'Publicar'};
+const base64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const publica=async()=>{const g=rascunho();espera('Publicando…');aviso('');
+ try{const d=await pede('site_avaliar',{p_id:g.id,p_segredo:g.segredo,p_codigo:g.codigo,p_estrelas:g.estrelas,p_texto:g.texto});
+  if(d.erro){if(d.erro==='passe_venceu')rascunho({estrelas:g.estrelas,texto:g.texto});abre();aviso(d.erro)}
+  else{rascunho(null);$('nota').reset();letras();$('nota').hidden=true;$('abrir').hidden=false;vez++;numeros(d);lista(d);aviso(g.estrelas?'Valeu! A sua avaliação está no ar.':'Pronto, a sua avaliação foi apagada.')}}
+ catch{abre();aviso('rede')}espera()};
+const manda=async(n,texto)=>{const g=rascunho();aviso('');
+ if(g.codigo&&Date.now()-g.quando<14*6e4){rascunho({...g,estrelas:n,texto});return publica()}
+ const b=x=>crypto.getRandomValues(new Uint8Array(x)),id=[...b(16)].map(x=>x.toString(16).padStart(2,'0')).join(''),segredo=base64(b(48));
+ rascunho({id,segredo,estrelas:n,texto,quando:Date.now()});if(rascunho().id!==id)return aviso('Este navegador não deixa guardar a sua nota. Abra o site no Chrome.');
+ espera('Abrindo o Google…');location.href=SERVIDOR+'/functions/v1/entrar/site/'+id+'/'+base64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(segredo)))};
+$('abrir').addEventListener('click',()=>{if(DENTRO){location.href=noChrome('?avaliar');return}aviso('');abre();$('nota').scrollIntoView({block:'nearest'})});
+$('n-texto').addEventListener('input',letras);
+$('nota').addEventListener('submit',e=>{e.preventDefault();manda(+$('nota').elements.estrelas.value,$('n-texto').value.trim())});
+$('apagar').addEventListener('click',()=>manda(0,''));
+addEventListener('pageshow',e=>{if(e.persisted)espera()});
+const volta=location.hash.match(/^#avaliar=([0-9a-f]{32}|sem-conta|cancelou|venceu)$/)?.[1];
+if(volta||new URLSearchParams(location.search).has('avaliar')){history.replaceState(null,'',location.pathname);const g=rascunho();
+ if(volta?.length===32&&g.id){rascunho({...g,codigo:volta,quando:Date.now()});publica()}else{abre();if(volta)aviso(volta.length===32?'perdida':volta)}
+ requestAnimationFrame(()=>$('avaliacoes').scrollIntoView({behavior:'instant'}))}
+carrega();
+
 const ver=()=>{const h=location.hash.slice(1),d=docs.includes(h);$('site').hidden=d;docs.forEach(i=>$(i).hidden=i!==h);
  if(d||h==='inicio')scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()};
 $('sug').addEventListener('submit',e=>{e.preventDefault();
