@@ -33,7 +33,7 @@ header{display:flex;align-items:center;height:68px}.m{display:flex;align-items:c
 </style>
 <header class="l"><a class="m" href="#inicio"><span class="b" aria-hidden="true">B<i>.</i></span>Bragamonte Estúdios</a></header>
 <main id="site">
-<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><div class="numeros" id="numeros" data-vazio><a href="#avaliacoes" id="n-nota" hidden><b><span id="n-media"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg></b><span id="n-total"></span></a><div><b id="n-downloads">0</b><span id="n-palavra">downloads</span></div></div><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Baixar para Android</span></a><small id="peso">Para Android, cerca de 244 MB</small></div></section>
+<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><div class="numeros" id="numeros" data-vazio><a href="#avaliacoes" id="n-nota" hidden><b><span id="n-media"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.5 9.3l7.3-1z"/></svg></b><span id="n-total"></span></a><div><b id="n-downloads">0</b><span id="n-palavra">downloads</span></div></div><div id="versao54" style="max-width:390px;border-left:3px solid var(--lima);padding-left:14px"><strong style="color:var(--lima)">Beta 54 atualizada</strong><br><small>Os avisos da onda voltam depois do placar. Instale por cima da versão anterior para baixar as próximas atualizações dentro do jogo.</small></div><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Baixar para Android</span></a><small id="peso">Para Android, cerca de 244 MB</small></div></section>
 
 <style>
 .fotos{padding-block:52px 12px}.fotos>div{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.fotos figure{margin:0}.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.fotos figcaption{margin-top:8px;font-size:15px;color:var(--calmo)}
@@ -116,9 +116,9 @@ const DENTRO=/; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance/i.test(navigator.u
 const PARTES=[["jogo/54/parte-0.bin",48000000,"17484d2450b0b1e56adf17ea11ed90abb26a3480a06863fcdeeae69f064a666e"],["jogo/54/parte-1.bin",48000000,"f65e97c749f25fdf86235aa76015cf8c0be5e4c6b3e0eee69bafe6616d3d631b"],["jogo/54/parte-2.bin",48000000,"162555d01d148f73682ba96d8dd00dcf5f729c73c20af4777a52931aec0531f5"],["jogo/54/parte-3.bin",48000000,"c74c71c21071deaf2861c557dc86d555a3712ca645624e6bb1d461d2082b0f86"],["jogo/54/parte-4.bin",48000000,"c40b79a5259212cb989558530fce885d1f55521872b61cff987fd43d4b49ce46"],["jogo/54/parte-5.bin",4308250,"cd0dbdd74f9a6700d51c743f257440ed6976573f2138eafd70af38dfcd83a408"]];
 const botao=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PARTES.reduce((n,x)=>n+x[1],0),mb=Math.round(total/1e6);
  if(DENTRO){b.href=noChrome('');t.textContent='Abrir no Chrome';p.textContent='Este aplicativo não baixa arquivos. No Chrome funciona.';return}
- b.href='#inicio';t.textContent='Baixar para Android';p.textContent='Para Android, cerca de '+mb+' MB';
+ b.href='#inicio';t.textContent='Baixar Beta 54';p.textContent='Para Android, cerca de '+mb+' MB';
  let pronto='',andando=false;
- const salvar=()=>{const a=document.createElement('a');a.href=pronto;a.download='SurfCoast.apk';document.body.append(a);a.click();a.remove()};
+ const salvar=()=>{const a=document.createElement('a');a.href=pronto;a.download='SurfCoast_Beta54.apk';document.body.append(a);a.click();a.remove()};
  const pega=async([url,tam,soma],antes)=>{for(let vez=0;;vez++)try{
    const r=await fetch(url);if(!r.ok)throw 0;const l=r.body.getReader(),d=new Uint8Array(tam);let n=0;
    for(let x;!(x=await l.read()).done;){d.set(x.value,n);n+=x.value.length;t.textContent='Baixando '+Math.floor((antes+n)/total*100)+'%'}
@@ -128,9 +128,22 @@ const botao=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PART
  b.addEventListener('click',async e=>{if(b.href.startsWith('intent'))return;e.preventDefault();if(andando)return;if(pronto)return salvar();
   andando=true;p.textContent='Deixe esta tela aberta até terminar.';
   try{const f=[];let n=0;for(const x of PARTES){f.push(await pega(x,n));n+=x[1]}
-   pronto=URL.createObjectURL(new Blob(f,{type:'application/vnd.android.package-archive'}));salvar();contaDownload();
-   t.textContent='Salvar de novo';p.textContent='Pronto! Abra o arquivo SurfCoast.apk nos seus downloads.'}
-  catch{t.textContent='Tentar de novo';p.textContent='A internet caiu no meio. Toque para tentar outra vez.'}
+   t.textContent='Preparando a Beta 54…';
+   const patch=await fetch('jogo/54/hud541.txt');
+   if(!patch.ok)throw Error();
+   const bytes=await patch.arrayBuffer();
+   const sha=async d=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',d)),v=>v.toString(16).padStart(2,'0')).join('');
+   if(await sha(bytes)!=='0116e69565186c398cd8b69970b1a6a0600b7664ab84d1b21d12fab9341c2a77')throw Error();
+   if(!window.DecompressionStream)throw Error('navegador');
+   const dec=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0));
+   const parts=JSON.parse(await new Response(new Blob([dec(new TextDecoder().decode(bytes).trim())]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+   const base=new Blob(f),apk=new Blob(parts.map(x=>typeof x==='string'?dec(x):base.slice(x[0],x[0]+x[1])),{type:'application/vnd.android.package-archive'});
+   if(apk.size!==244320761)throw Error();
+   const sums=["3ae84457d30089c9b02e42987e28e4cc0ea79b91b4b3c53b4fcd96ac9c3e343a", "c7091e1602b1b44b5974d86047dd1f2b58b29d81b8a1c95290f93eb0e68ca58c", "8a78e0c0424fff97191e9b04513fa5762fd04a41285ff8881522ce73daa2cbaf", "09695f4f6571cd029a11f611ac348c1201400c450da53d99a3d823be2e7f16b4", "16595d03e0e5872c41715bde9d52e7273387ad4f6e9f51787e8fe57930b5070e", "3c331ba8addd1a260132b9c2a852da1295387ef409baf6936a08a63d097e2f89", "18d9d27b97847299986dc19b52d731441fd9afd352f3a3d34b705c9a5b2f9312", "d756b9b1354472f11541649e55bb86b7c6c760fd86fc8af84b30bfc5f75ada6b", "8b1d260321bf879138977d625ed0e52ea6789294a8b438af763eb68674c118b3", "86be373d7673955ffcb647330847df87cf771806485a2a639ee640c60892d768", "bb65faa67d37ac99aecee697e79515d6ba3b213e98447a68deaed503e233ae3a", "502e8dff112de549d9b4f56ad19cba883e483c799fe6b3546ab68cfeb49592fe", "0e536ff0abf656b676c3484c6c708b6e20874e7d19688e01dffecf27e0f76d62", "03efe236bce31ead7e236a3d7ee8d8d8fbe583aea8a87297990abef3c4f21347", "aaf9fea237f56c613cf86772b271a2cea442ac219c6b569b7110437408016e22", "3f000a3df6b6ee5a691c583a7e9075de3b1474dd3b899f2e344fc9cf87ced885", "13c4def6732c53f296dfc7c955c3f7137a84497b839890e14952f590f503fccd", "13b5edec0628a8f96472aa6121802938cae58191c5e46cb86bffbe0a7c1dc5ba", "f2c157533f970ec30db43760f7a7bb2aa947b1377566051ff62d27571b272389", "715602a5693c05610c9fe5fc6d4cb1bd4b3fddcf2450a882cb3375a26c8c68d9", "aea514157b5355a69b7597005a4cde453545c315f8f3777ec99a8664cb275d45", "a20fb9e1353fb1bcf4f413dbd39d39bd381a5beb3937ea962d17021bcea98918", "39607f62790999e4d19a9e3b1039f84d8c81de884326eb78c3cc6ae1c525dfdf", "c6a1bce13f845fee0f12db07460803a2f296bce1f56be64ee74f8f02b881bdef", "932718cececb143e183ea8447b3e9849abf14459cea9d177d3528b80d35afb52", "10d04c7c543fbe72cea0113d161fc5c3b5ed836bc6a2c71c9fa5b0f74a9e7d3b", "93dd115ca89c3619b28e61f73124f804c05b86138f4c873c9261256bfc8dec13", "e342137155f89ccdadf5a18f0318710d827f7361617ff02138dfe78e038cc75f", "57369761ffbd22aa095ef217546ad248e3b46eee454a7ae9f1c139eb3c75e1ef", "83a0f2ac3cd100b9d35385513bb59eb2c49b8dc91f1542a805d045876c7cdcf3", "bf4e7a4d08fa214f678bc60b8bb649c9e6c278bb54dbb45a75855074a99391e8"];
+   for(let i=0;i<sums.length;i++)if(await sha(await apk.slice(i*8000000,(i+1)*8000000).arrayBuffer())!==sums[i])throw Error();
+   pronto=URL.createObjectURL(apk);salvar();contaDownload();
+   t.textContent='Salvar de novo';p.textContent='Pronto! Abra o arquivo SurfCoast_Beta54.apk nos seus downloads.'}
+  catch(err){t.textContent='Tentar de novo';p.textContent=err.message==='navegador'?'Use uma versão recente do Chrome para baixar.':'Não foi possível conferir o arquivo. Toque para tentar novamente.'}
   andando=false})};
 botao();
 
