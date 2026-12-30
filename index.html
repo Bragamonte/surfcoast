@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Bragamonte Estúdios</title>
-<meta name="claude:search" content="Página de download dos jogos do estúdio brasileiro Bragamonte. Abre direto no Surf Coast, simulador de surf 3D para Android, com botão de download, teste beta aberto, fotos da gameplay, praias e passo a passo de instalação. Visual minimalista, fundo escuro com verde-limão.">
+<meta name="claude:search" content="Página de download dos jogos do estúdio brasileiro Bragamonte. Abre direto no Surf Coast, simulador de surf 3D para Android, com botão de download, fotos da gameplay, praias e passo a passo de instalação. Visual minimalista, fundo escuro com verde-limão.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Baixe o Surf Coast, simulador de surf 3D para Android da Bragamonte Estúdios.">
 <style>
@@ -25,13 +25,11 @@ header{display:flex;align-items:center;height:68px}.m{display:flex;align-items:c
 #baixar{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,340px);min-height:64px;margin-top:6px;border-radius:14px;background:var(--lima);color:var(--fundo);font-size:21px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 #baixar:not([href]){background:none;box-shadow:inset 0 0 0 2px var(--lima);color:var(--lima)}#baixar svg{width:24px}
 .jogo small{font-size:15px;color:var(--calmo)}
-.vagas{width:min(100%,340px);display:grid;gap:8px}.vagas p{color:var(--texto);font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
-.barra{height:8px;border-radius:4px;background:var(--linha);overflow:hidden}.barra i{display:block;height:100%;background:var(--lima);transition:width .6s}
-@media(max-width:760px){.jogo{grid-template-columns:minmax(0,1fr);min-height:0}.jogo>img{order:0;height:min(42vh,340px);object-position:36% 42%}.jogo>div{padding:24px 20px 44px;gap:12px}.jogo h1{font-size:clamp(52px,16vw,72px)}.jogo p{font-size:18px}#baixar,.vagas{width:100%}}
+@media(max-width:760px){.jogo{grid-template-columns:minmax(0,1fr);min-height:0}.jogo>img{order:0;height:min(42vh,340px);object-position:36% 42%}.jogo>div{padding:24px 20px 44px;gap:12px}.jogo h1{font-size:clamp(52px,16vw,72px)}.jogo p{font-size:18px}#baixar{width:100%}}
 </style>
 <header class="l"><a class="m" href="#inicio"><span class="b" aria-hidden="true">B<i>.</i></span>Bragamonte Estúdios</a></header>
 <main id="site">
-<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Download em breve</span></a><div class="vagas" role="status"><p id="conta">Teste beta aberto</p><div class="barra" id="barra" hidden><i></i></div><small id="resto">Cada conta nova ocupa uma vaga.</small></div><small id="peso">Para Android, cerca de 244 MB</small></div></section>
+<section class="jogo" id="inicio"><img src="img/surf-coast.jpg" width="1320" height="900" alt="Surfista dentro do tubo no Surf Coast"><div class="l"><h1>Surf Coast</h1><p>Surf 3D em primeira pessoa, em 18 praias, sozinho ou online com os amigos.</p><a id="baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 21h16"/></svg><span>Baixar para Android</span></a><small id="peso">Para Android, cerca de 244 MB</small></div></section>
 
 <style>
 .fotos{padding-block:52px 12px}.fotos>div{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.fotos figure{margin:0}.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.fotos figcaption{margin-top:8px;font-size:15px;color:var(--calmo)}
@@ -76,21 +74,10 @@ footer{border-top:1px solid var(--linha);padding-block:26px;display:flex;flex-wr
 
 <footer class="l"><span>© 2026 Bragamonte Estúdios</span><nav aria-label="Rodapé"><a href="#sugestoes">Sugestões</a><a href="#privacidade">Privacidade</a><a href="#compras">Compras e devolução</a><a href="https://bragamonte-estudios-br.confidentluck17.chatgpt.site/atendimento">Atendimento</a></nav></footer>
 <script>{
-// O botão acende sozinho quando existe um lançamento (release) com o arquivo .apk neste repositório.
-const REPOSITORIO='Bragamonte/surfcoast';
-// Servidor do jogo. Esta chave é a pública: só deixa ler a contagem.
-const SERVIDOR='https://uudepnfdozkedtxjhwrr.supabase.co',CHAVE='sb_publishable_jGXT6bM_ux5zKPe4jwwGNQ_hgtc-5ZP';
 const $=i=>document.getElementById(i),docs=['privacidade','compras'];
-const acende=(u,mb)=>{$('baixar').href=u;$('baixar').lastElementChild.textContent='Baixar para Android';if(mb)$('peso').textContent='Para Android, cerca de '+mb+' MB'};
-(async()=>{try{
- const r=await fetch('https://api.github.com/repos/'+REPOSITORIO+'/releases?per_page=5');
- if(r.status===403||r.status===429)return acende('https://github.com/'+REPOSITORIO+'/releases/latest');
- for(const l of await r.json()){const a=!l.draft&&l.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));if(a)return acende(a.browser_download_url,Math.round(a.size/1e6))}
-}catch{}
- guardado()})();
 // O APK passa do limite de tamanho do site, então fica aqui em partes. A página baixa, confere cada uma e entrega o arquivo inteiro.
 const PARTES=[["jogo/54/parte-0.bin",48000000,"17484d2450b0b1e56adf17ea11ed90abb26a3480a06863fcdeeae69f064a666e"],["jogo/54/parte-1.bin",48000000,"f65e97c749f25fdf86235aa76015cf8c0be5e4c6b3e0eee69bafe6616d3d631b"],["jogo/54/parte-2.bin",48000000,"162555d01d148f73682ba96d8dd00dcf5f729c73c20af4777a52931aec0531f5"],["jogo/54/parte-3.bin",48000000,"c74c71c21071deaf2861c557dc86d555a3712ca645624e6bb1d461d2082b0f86"],["jogo/54/parte-4.bin",48000000,"c40b79a5259212cb989558530fce885d1f55521872b61cff987fd43d4b49ce46"],["jogo/54/parte-5.bin",4308250,"cd0dbdd74f9a6700d51c743f257440ed6976573f2138eafd70af38dfcd83a408"]];
-const guardado=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PARTES.reduce((n,x)=>n+x[1],0),mb=Math.round(total/1e6);
+const botao=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=PARTES.reduce((n,x)=>n+x[1],0),mb=Math.round(total/1e6);
  // Dentro do Instagram, do Facebook e parecidos não dá para salvar arquivo: manda para o Chrome.
  if(/; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance/i.test(navigator.userAgent)){b.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';t.textContent='Abrir no Chrome';p.textContent='Este aplicativo não baixa arquivos. No Chrome funciona.';return}
  b.href='#inicio';t.textContent='Baixar para Android';p.textContent='Para Android, cerca de '+mb+' MB';
@@ -109,17 +96,9 @@ const guardado=()=>{const b=$('baixar'),t=b.lastElementChild,p=$('peso'),total=P
    t.textContent='Salvar de novo';p.textContent='Pronto! Abra o arquivo SurfCoast.apk nos seus downloads.'}
   catch{t.textContent='Tentar de novo';p.textContent='A internet caiu no meio. Toque para tentar outra vez.'}
   andando=false})};
+botao();
 const ver=()=>{const h=location.hash.slice(1),d=docs.includes(h);$('site').hidden=d;docs.forEach(i=>$(i).hidden=i!==h);
  if(d||h==='inicio')scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()};
-const contar=async()=>{try{
- const r=await fetch(SERVIDOR+'/rest/v1/rpc/beta_vagas',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:'{}'}),d=await r.json();
- if(!r.ok||!Number.isInteger(d.restam))return;
- const n=d.restam,v=d.vagas;
- $('conta').textContent=n===0?'Vagas esgotadas':n===1?'Falta 1 vaga':`Restam ${n} de ${v} vagas`;
- $('resto').textContent=n===0?'Quem já tem conta continua jogando.':'Cada conta nova ocupa uma vaga.';
- $('barra').hidden=false;$('barra').firstElementChild.style.width=(v-n)/v*100+'%';
-}catch{}};
-contar();setInterval(()=>{if(!document.hidden)contar()},30000);
 $('sug').addEventListener('submit',e=>{e.preventDefault();
  const v=i=>$(i).value.trim();if(!v('s-texto'))return;
  const corpo=[v('s-texto'),'',v('s-nome')&&'Nome no jogo: '+v('s-nome'),v('s-cel')&&'Celular: '+v('s-cel')].filter(x=>x!==false&&x!==undefined).join('\r\n').trim();
